@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meincad - Получи свой подарок</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html {
+    overflow: -moz-scrollbars-none; /* Для Firefox */
+    -ms-overflow-style: none; /* Для IE и Edge */
+}
+
+html::-webkit-scrollbar {
+    display: none; /* Для Chrome, Safari и Opera */
+}
+
+body {
+    overflow: auto;
+    -webkit-overflow-scrolling: touch; /* Для плавной прокрутки на iOS */
+}
+        :root {
+            --primary: #6a11cb; --secondary: #2575fc; --accent: #ff5e62;
+            --light: #f8f9fa; --dark: #212529; --gray: #6c757d;
+            --success: #28a745; --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+        body {
+            font-family: 'Poppins', sans-serif; line-height: 1.6; color: var(--dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header {
+            text-align: center; padding: 40px 20px; border-radius: 20px; margin-bottom: 40px;
+            background: linear-gradient(to right, var(--primary), var(--secondary)); color: white;
+            box-shadow: var(--shadow); position: relative; overflow: hidden;
+        }
+        header::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .logo { font-family: 'Montserrat', sans-serif; font-size: 2.8rem; font-weight: 700; margin-bottom: 10px; display: inline-block; }
+        .logo span { color: var(--accent); }
+        .tagline { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+        .main-content { display: flex; flex-wrap: wrap; gap: 40px; margin-bottom: 40px; }
+        .form-section, .info-section { flex: 1; min-width: 300px; background-color: white; border-radius: 20px; padding: 40px; box-shadow: var(--shadow); }
+        h2 { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; margin-bottom: 25px; color: var(--primary); position: relative; padding-bottom: 10px; }
+        h2::after { content: ""; position: absolute; bottom: 0; left: 0; width: 60px; height: 4px; background: linear-gradient(to right, var(--primary), var(--secondary)); border-radius: 2px; }
+        .form-group { margin-bottom: 25px; }
+        label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--dark); }
+        .input-with-icon { position: relative; }
+        .input-with-icon i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--gray); }
+        input, textarea {
+            width: 100%; padding: 15px 15px 15px 45px; border: 2px solid #e0e0e0; border-radius: 10px;
+            font-family: 'Poppins', sans-serif; font-size: 1rem; transition: var(--transition);
+        }
+        input:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1); }
+        textarea { min-height: 150px; resize: vertical; }
+        .submit-btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary)); color: white; border: none;
+            padding: 16px 30px; border-radius: 10px; font-family: 'Montserrat', sans-serif; font-size: 1.1rem;
+            font-weight: 600; cursor: pointer; transition: var(--transition); width: 100%;
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+        .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(106, 17, 203, 0.2); }
+        .submit-btn:active { transform: translateY(-1px); }
+        .benefits { list-style: none; }
+        .benefits li { margin-bottom: 20px; display: flex; align-items: flex-start; }
+        .benefits i { background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 1.5rem; margin-right: 15px; margin-top: 3px; }
+        .benefits h3 { font-family: 'Montserrat', sans-serif; font-size: 1.2rem; margin-bottom: 5px; }
+        .gift-showcase { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px; margin-top: 30px; }
+        .gift-item {
+            background-color: white; border-radius: 15px; padding: 20px; text-align: center; box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .gift-item:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+        .gift-item i { font-size: 2.5rem; margin-bottom: 15px; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .gift-item h4 { font-family: 'Montserrat', sans-serif; margin-bottom: 10px; color: var(--dark); }
+        .submissions { background-color: white; border-radius: 20px; padding: 40px; box-shadow: var(--shadow); margin-bottom: 40px; }
+        .submissions h2 { text-align: center; }
+        .submissions-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 30px; }
+        .submission-card { background-color: var(--light); border-radius: 15px; padding: 20px; border-left: 5px solid var(--primary); }
+        .submission-header { display: flex; justify-content: space-between; margin-bottom: 10px; font-weight: 500; }
+        .telegram-id { color: var(--primary); }
+        .submission-text { color: var(--dark); font-style: italic; }
+        footer { text-align: center; padding: 30px; color: var(--gray); font-size: 0.9rem; border-top: 1px solid #e0e0e0; }
+        .success-message { background-color: rgba(40, 167, 69, 0.1); color: var(--success); padding: 15px; border-radius: 10px; margin-top: 20px; text-align: center; display: none; }
+        .error-message { background-color: rgba(220, 53, 69, 0.1); color: #dc3545; padding: 15px; border-radius: 10px; margin-top: 20px; text-align: center; display: none; }
+        .loading-message { background-color: rgba(13, 110, 253, 0.1); color: var(--secondary); padding: 15px; border-radius: 10px; margin-top: 20px; text-align: center; display: none; }
+        @media (max-width: 768px) {
+            .main-content { flex-direction: column; }
+            header { padding: 30px 15px; }
+            .logo { font-size: 2.2rem; }
+            .form-section, .info-section, .submissions { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">Meincad<span>Gifts</span></h1>
+            <p class="tagline">Оставь свой Telegram и пожелания, чтобы получить подарок от Meincad.</p>
+        </header>
+
+        <div class="main-content">
+            <section class="form-section">
+                <h2>Заполните форму для получения подарка</h2>
+
+                <form id="gift-form">
+                    <div class="form-group">
+                        <label for="telegram">Ваш Telegram username *</label>
+                        <div class="input-with-icon">
+                            <i class="fab fa-telegram"></i>
+                            <input type="text" id="telegram" name="telegram" placeholder="@username" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="wish">Опишите желаемый подарок *</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-gift"></i>
+                            <textarea id="wish" name="wish" placeholder="Опишите подробно, какой подарок вы хотели бы получить от Meincad..." required></textarea>
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="_subject" value="Новая заявка на подарок с сайта!">
+                    <input type="text" name="_gotcha" style="display:none;"> 
+
+                    <div class="form-group">
+                        <button type="submit" class="submit-btn" id="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Отправить запрос на подарок
+                        </button>
+                    </div>
+                </form>
+
+                <div id="loading-message" class="loading-message">
+                    <i class="fas fa-spinner fa-spin"></i> Отправка заявки...
+                </div>
+                <div id="success-message" class="success-message">
+                    <i class="fas fa-check-circle"></i> Спасибо! Ваш запрос успешно отправлен. Мы свяжемся с вами в Telegram!
+                </div>
+                <div id="error-message" class="error-message">
+                    <i class="fas fa-exclamation-triangle"></i> Произошла ошибка при отправке. Пожалуйста, попробуйте еще раз.
+                </div>
+            </section>
+
+            <section class="info-section">
+                <h2>Как это работает?</h2>
+                <ul class="benefits">
+                    <li><i class="fas fa-user-check"></i><div><h3>Оставьте свои данные</h3><p>Укажите ваш Telegram для связи и опишите желаемый подарок</p></div></li>
+                    <li><i class="fas fa-concierge-bell"></i><div><h3>Мы обрабатываем ваш запрос</h3><p>Команда Meincad анализирует ваши пожелания и подбирает подходящий подарок. Если у нас не будет возможности выдать вам желаемый подарок, то мы выдадим вам подарок на выбор нашей команды</p></div></li>
+                    <li><i class="fas fa-gift"></i><div><h3>Получите свой подарок</h3><p>Мы свяжемся с вами через Telegram для уточнения деталей и доставки подарка</p></div></li>
+                </ul>
+                <div class="gift-showcase">
+                    <div class="gift-item"><i class="fab fa-telegram"></i><h4>Telegram Gifts</h4><p>Подарки и NFT в Telegram</p></div>
+                    <div class="gift-item"><i class="fab fa-steam"></i><h4>Игры Steam</h4><p>Игры и ключи для платформы Steam</p></div>
+                    <div class="gift-item"><i class="fas fa-user-circle"></i><h4>Аккаунты Telegram</h4><p>Аккаунты с различными номерами в Telegram</p></div>
+                </div>
+            </section>
+        </div>
+
+        
+
+        <footer>
+            <p>©Meincad Gifts. Сотрудничаем с Red Six Publishing</p>
+            <p>Заявки отправляются напрямую на нашу почту. Мы свяжемся с вами в ближайшее время!</p>
+        </footer>
+    </div>
+
+    <script>
+
+
+        const formActionUrl = 'https://formspree.io/f/mjgkbkvd'; 
+        const apiServiceUrl = 'https://api.formspree.io'; 
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('gift-form');
+            const loadingMessage = document.getElementById('loading-message');
+            const successMessage = document.getElementById('success-message');
+            const errorMessage = document.getElementById('error-message');
+            const submitBtn = document.getElementById('submit-btn');
+            const submissionsList = document.getElementById('submissions-list');
+            const loadingSubmissionsText = document.getElementById('loading-submissions');
+
+
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                console.log('Начало отправки формы...');
+
+
+                loadingMessage.style.display = 'block';
+                successMessage.style.display = 'none';
+                errorMessage.style.display = 'none';
+                submitBtn.disabled = true;
+
+
+                const formData = new FormData(form);
+
+                try {
+                    console.log('Отправка запроса на:', formActionUrl);
+
+                    const response = await fetch(formActionUrl, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    console.log('Ответ получен, статус:', response.status);
+
+
+                    if (response.ok) {
+
+                        successMessage.style.display = 'block';
+                        form.reset();
+                        console.log('Форма успешно отправлена!');
+
+
+                        setTimeout(fetchAndDisplaySubmissions, 1000);
+                    } else {
+
+                        throw new Error('Ошибка сервера Formspree');
+                    }
+                } catch (error) {
+
+                    console.error('Ошибка при отправке формы:', error);
+                    errorMessage.style.display = 'block';
+                } finally {
+
+                    loadingMessage.style.display = 'none';
+                    submitBtn.disabled = false;
+
+
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                        errorMessage.style.display = 'none';
+                    }, 5000);
+                }
+            });
+
+           
+
+            fetchAndDisplaySubmissions();
+        });
+    </script>
+</body>
+</html>
